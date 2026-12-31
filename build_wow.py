@@ -16,6 +16,22 @@ SRC = ROOT / "release" / "Achievement Customizer"
 BUILD = ROOT / "build" / "Achievement Customizer"
 DIST = ROOT / "dist"
 
+VERSION = "1.0.0"
+REPO_URL = "https://github.com/jmac1990cn/Steam-Achievement-WoW"
+# package.json of the built plugin (Decky shows this version in the panel).
+PACKAGE_PATCH = {
+    "version": VERSION,
+    "description": (
+        "Steam 成就魔兽定制版 — Decky Loader plugin that turns Steam achievement "
+        "notifications into a 1:1 World of Warcraft (retail) achievement toast, "
+        "with a fully localized Chinese UI. Non-commercial, free of charge. "
+        "Fork of AG69075/SteamOS-plugin-achievements-customizer."
+    ),
+    "homepage": REPO_URL + "#readme",
+    "repository": {"type": "git", "url": "git+" + REPO_URL + ".git"},
+    "bugs": {"url": REPO_URL + "/issues"},
+}
+
 # Art inlined into wow.css, keyed by __ART:name__; paths are relative to wow/.
 # PNGs are the retail achievement-toast atlas regions (fdid 4035524, see
 # wow/original/SOURCES.md); glow/shine are white-with-alpha conversions of the
@@ -62,10 +78,25 @@ def replace_once(text, old, new, label):
     return text.replace(old, new)
 
 
+def patch_package_json(path):
+    """Stamp the fork's version / description / links into the built plugin."""
+    import json
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.update(PACKAGE_PATCH)
+    data["keywords"] = sorted(set(data.get("keywords", [])) | {"achievements", "wow", "world-of-warcraft"})
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     if BUILD.parent.exists():
         shutil.rmtree(BUILD.parent)
     shutil.copytree(SRC, BUILD)
+
+    # 0. Version and metadata of the fork (upstream package.json stays untouched).
+    patch_package_json(BUILD / "package.json")
+    if f'"version": "{VERSION}"' not in (BUILD / "package.json").read_text(encoding="utf-8"):
+        raise SystemExit("package.json version was not patched")
 
     bundle_path = BUILD / "dist" / "index.js"
     raw = bundle_path.read_bytes()

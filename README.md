@@ -1,12 +1,23 @@
 # Steam 成就魔兽定制版
 
+**简体中文** | [English](README.en.md)
+
 ![License](https://img.shields.io/badge/license-BSD--3--Clause-blue)
 ![Platform](https://img.shields.io/badge/platform-Decky%20Loader-1a9fff)
+![Version](https://img.shields.io/badge/version-1.0.0-blueviolet)
 ![Price](https://img.shields.io/badge/%E4%BB%B7%E6%A0%BC-%E5%85%8D%E8%B4%B9%C2%B7%E9%9D%9E%E5%95%86%E7%94%A8-brightgreen)
 
 给 **Steam Deck** 上的 **Decky Loader** 使用的成就弹窗插件：把 Steam 原生的成就通知，换成《魔兽世界》正式服风格的成就提示条 —— 全中文界面，装好即用。
 
-![效果预览（解锁 / 进度 / 长标题 / 扫光峰值）](docs/preview.png)
+## 截图
+
+![魔兽风成就弹窗：解锁 / 进度 / 长标题 / 扫光峰值](docs/preview.png)
+
+*成就弹窗（由修改后的真实插件代码离线渲染，2x）：左上 普通解锁 · 右上 进度条 + 扫光峰值 · 左下 长英文标题 · 右下 稀有成就*
+
+![中文设置面板：预览 / 测试弹窗 / 音效 / 主题 / 颜色 / 样式 / 特效 / 位置与时长 / 重置](docs/panel.png)
+
+*设置面板（离线模拟 Decky 面板渲染）：预览、测试弹窗、音效、主题、颜色、样式、特效、位置与时长、重置，全部中文化*
 
 ---
 
@@ -31,6 +42,7 @@
 |---|---|
 | **上游原项目** | [AG69075/SteamOS-plugin-achievements-customizer](https://github.com/AG69075/SteamOS-plugin-achievements-customizer)（SteamOS-plugin-achievements-customizer） |
 | **上游版本** | v1.4.2（commit `ec64c63`，Release 1.4.2） |
+| **本项目版本** | v1.0.0（本仓库维护的独立版本号，与上游版本号无关；首次公开发布） |
 | **上游作者** | bloodshine |
 | **上游许可** | BSD-3-Clause，原始版权归 bloodshine 与 Steam Deck Homebrew 所有（见 [LICENSE](LICENSE)） |
 | **本项目做了什么** | 在上游原版基础上新增：「WoW（魔兽风）」1:1 复刻预设（默认主题）、界面全面中文化、构建脚本 `build_wow.py`、中文化替换表 `localize_zh.py`、离线渲染测试 `test_bundle.js`、说明文档 |
@@ -111,11 +123,13 @@
 │     ├─ SOURCES.md                    # 素材出处、图集坐标、官方布局与动效参数
 │     └─ retail/                       # 正式服图集 achievementtoast 的原样裁切（底框/图标框/盾牌/光效）
 ├─ docs/
-│  ├─ preview.png                      # 效果预览图
-│  └─ 魔兽风主题说明.md                 # v4 详细说明（素材来源、改动、复现步骤）
+│  ├─ preview.png                      # 弹窗效果图（离线渲染，2x）
+│  ├─ panel.png                        # 中文设置面板截图（离线模拟 Decky 面板）
+│  └─ 魔兽风主题说明.md                 # 主题细节说明（素材来源、改动、复现步骤）
 ├─ build_wow.py                        # 打补丁 + 内联贴图 + 套用中文化 + 打包 zip
 ├─ localize_zh.py                      # 中文文案替换表（逐条校验匹配次数）
 ├─ test_bundle.js                      # 离线测试：用真实组件渲染弹窗与中文面板
+├─ README.md / README.en.md            # 中文 / 英文说明
 └─ LICENSE                             # BSD-3-Clause（上游版权声明）
 ```
 
@@ -139,7 +153,8 @@ python wow/make_glow_alpha.py
 
 构建脚本做的事情（全部是精确字符串替换，匹配不上会直接报错退出，不会悄悄漏改）：
 
-1. 复制 `release/Achievement Customizer/` 到 `build/Achievement Customizer/`；
+0. 复制 `release/Achievement Customizer/` 到 `build/Achievement Customizer/`；
+1. 把构建产物 `package.json` 的版本号改为 `1.0.0`（`VERSION` 常量），简介、仓库链接、关键词换成这个 Fork 的信息（`release/` 里的上游原版 `package.json` 保持 1.4.2 不动）；
 2. 在打包后的 `dist/index.js` 中注册 `wow` 预设、下拉选项、`WOW_CSS` 样式表、预览示例 `WOW_PREVIEW`、发光扫光层 `ac-wow-fx`、小标题「获得成就 / 成就进度」；
 3. 把 `wow/wow.css` 里的 `__ART:frame__` 等占位符替换为 `wow/` 下 PNG 的 base64 data URI；
 4. 把默认预设与 `main.py` 的初始设置改成魔兽风；
@@ -161,11 +176,12 @@ python wow/make_glow_alpha.py
 
 ## 更新日志
 
-- **v4（当前）**
+- **v1.0.0（当前，主题第 4 版 / v4）**
   - 主题改为《魔兽世界》正式服 1:1 复刻：改用正式服图集合成 310×101 卡片，图标框、盾牌、发光、扫光全部换成官方原图；文字改为楷体、两行裁切、盾牌数字按官方积分锚点定位。
   - 界面全面中文化（面板标题、分区、控件、选项、示例成就、音效状态行），插件在 Decky 中显示为「成就定制器」。
-  - 新增 `localize_zh.py`、`test_bundle.js` 面板渲染检查、`docs/` 说明文档。
-- **v3 及更早**：自绘金铜框 + LS: Toasts 卷藤角饰（已不再使用）。
+  - 新增 `localize_zh.py`、`test_bundle.js` 面板渲染检查、`docs/` 说明文档与截图、英文版说明。
+  - 插件版本号改为独立的 `1.0.0`（上游保持 `1.4.2`，不再沿用上游版本号）。
+- **主题 v3 及更早**：自绘金铜框 + LS: Toasts 卷藤角饰（已不再使用）。
 
 ## 许可
 
