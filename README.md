@@ -79,7 +79,7 @@
 
 ## 安装（Steam Deck）
 
-1. 从本仓库的 `dist/` 下载 `achievement-customizer-wow.zip`（或 `git clone` 后运行 `python build_wow.py` 自行生成）。
+1. 从本仓库的 `dist/` 下载 `achievement-customizer-wow.zip`，或到 [Releases](https://github.com/jmac1990cn/Steam-Achievement-WoW/releases/latest) 页面下载最新版附件（`git clone` 后运行 `python build_wow.py` 也可自行生成）。
 2. 把 zip 拷进 Deck 的「下载」文件夹。
 3. Steam 键 → **Decky** → 齿轮（设置）→ 通用 → 打开**开发者模式** → Decky 设置 → **Developer** → **Install Plugin from ZIP File**，选择该 zip 安装。
 4. 若之前装过旧版或上游原版：**先在 Decky 里卸载旧插件，再安装这个 zip**（插件设置按插件目录保存，卸载不会丢）。
