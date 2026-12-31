@@ -1,0 +1,15 @@
+{
+  "name": "Achievement Customizer",
+  "author": "bloodshine",
+  "flags": [],
+  "api_version": 2,
+  "publish": {
+    "tags": [
+      "customization",
+      "achievements",
+      "notifications"
+    ],
+    "description": "Give Steam Deck achievement notifications console-style looks and animations: Xbox unfold, PlayStation drop and six more entrances with matching exits, rarity glow, pixel-art themes (day, night, cherry blossom, Halloween) and full color control.",
+    "image": "https://raw.githubusercontent.com/AG69075/SteamOS-plugin-achievements-customizer/main/assets/store.png"
+  }
+}

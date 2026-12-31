@@ -1,0 +1,307 @@
+      /* ===== WoW achievement alert — 1:1 retail replica =====
+         Rebuilt from Blizzard's own modern achievement-toast art (the
+         achievementtoast atlas, fdid 4035524) and the layout in
+         Blizzard_FrameXML/Mainline/AlertFrameSystems.lua/.xml:
+           box            300 x 101 at BOTTOM (background atlas is 310 x 101,
+                          centred, so it overhangs 5px on each side)
+           icon           52 x 52, centred in the 78x75 Icon frame at TOPLEFT
+                          (-4, -15)  ->  card (14, 26.5)
+           icon frame     74 x 74, CENTER (-1, 1) of the Icon frame
+                          ->  card (2, 14.5) drawn OVER the icon
+           eyebrow        200 x 12, TOP (7, -23)  ->  card x 62..262, top 23
+           name           155 x 36, TOP of eyebrow (top 35), centred, 2 lines
+           shield         62 x 55 icon at TOPRIGHT (-8, -15) + (1, -6)
+                          ->  card (236, 21); points CENTER (2, -2) of the
+                          64x64 Shield frame  ->  card (267, 49)
+           glow           400 x 171 centred on the card, ADD, fires in .2s/out .5s
+           shine          67 x 85 at BOTTOMLEFT (0, 8), travels 240px right
+                          in .85s, fades out from .35s
+         Card-local x = WoW frame x + 5. The plugin's fixed labels replace
+         ACHIEVEMENT_UNLOCKED and the shield number keeps showing the global
+         unlock percentage. */
+      .ac-toast.ac-wow {
+        left: 0;
+        right: 0;
+      }
+      .ac-wow .ac-card {
+        position: relative;
+        display: block;
+        box-sizing: border-box;
+        flex: none;
+        width: 310px;
+        min-width: 310px;
+        max-width: 310px;
+        height: 101px;
+        min-height: 101px;
+        margin: 0 auto;
+        padding: 0;
+        gap: 0;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: url("__ART:frame__") 0 0 / 310px 101px no-repeat !important;
+        box-shadow: none !important;
+        overflow: hidden;
+        isolation: isolate;
+        color: #ffffff;
+        scale: 0.89;
+        font-family: "KaiTi", "STKaiti", "Kaiti SC", "AR PL UKai CN", "AR PL KaitiM GB",
+          "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun",
+          "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      }
+      /* Base theme extras that must not show through. */
+      .ac-wow .ac-card::before,
+      .ac-wow .ac-card::after { display: none !important; }
+      .ac-wow .ac-ring { display: none !important; }
+
+      /* ---- glow flash + sweeping shine (WoW OVERLAY, ADD) ---- */
+      .ac-wow .ac-wow-fx {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .ac-wow .ac-wow-fx::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 400px;
+        height: 171px;
+        margin: -85.5px 0 0 -200px;
+        background: url("__ART:glow__") center / 100% 100% no-repeat;
+        opacity: 0;
+      }
+      .ac-wow .ac-wow-fx::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 8px;
+        width: 67px;
+        height: 85px;
+        background: url("__ART:shine__") 0 0 / 100% 100% no-repeat;
+        opacity: 0;
+      }
+
+      /* ---- icon 52x52 at (14, 26.5), icon frame 74x74 at (2, 14.5) on top ---- */
+      .ac-wow .ac-icon {
+        position: absolute !important;
+        left: 14px;
+        top: 26.5px;
+        z-index: 2 !important;
+        flex: none;
+        width: 52px !important;
+        height: 52px !important;
+        margin: 0;
+        padding: 0;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+      }
+      .ac-wow .ac-icon img,
+      .ac-wow .ac-icon .ac-icon-fallback {
+        display: block;
+        width: 52px !important;
+        height: 52px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #0c0805 !important;
+        object-fit: cover;
+      }
+      .ac-wow .ac-icon .ac-icon-fallback svg {
+        width: 28px;
+        height: 28px;
+        fill: #c9a253;
+      }
+      .ac-wow .ac-icon::after {
+        content: "";
+        position: absolute;
+        left: -12px;
+        top: -12px;
+        width: 74px;
+        height: 74px;
+        background: url("__ART:iconframe__") center / 100% 100% no-repeat;
+        pointer-events: none;
+      }
+
+      /* ---- text layer: positions are relative to the 310x101 card ---- */
+      .ac-wow .ac-text {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: block;
+        flex: none;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .ac-wow .ac-eyebrow {
+        position: static;
+        display: block;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        font-size: 10px;
+        line-height: 12px;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+        color: #1b1008;
+      }
+      .ac-wow .ac-eyebrow svg { display: none !important; }
+      .ac-wow .ac-eyebrow-label {
+        position: absolute;
+        left: 62px;
+        top: 23px;
+        width: 200px;
+        height: 12px;
+        line-height: 12px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: visible;
+        text-overflow: clip;
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-indent: 0.08em;
+        color: #0b0602;
+        text-shadow: 0 1px 0 rgba(255, 226, 168, 0.28);
+      }
+      .ac-wow .ac-title {
+        position: absolute;
+        left: 84.5px;
+        top: 35px;
+        width: 155px;
+        height: 36px;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        /* safe centring: 1-2 lines sit in the middle, a 3rd line is clipped
+           at the bottom like WoW's maxLines="2" instead of cutting both ends */
+        align-items: center;
+        align-items: safe center;
+        justify-content: center;
+        justify-content: safe center;
+        text-align: center;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 17px;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        color: #ffffff;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        white-space: normal;
+        word-break: break-word;
+        overflow: hidden;
+        text-shadow: 0.5px 1px 1.5px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.55);
+      }
+      .ac-wow .ac-desc { display: none !important; }
+
+      /* ---- shield 62x55 at (236, 21), number at the points anchor (267, 49) ---- */
+      .ac-wow .ac-pill,
+      .ac-wow .ac-pill.ac-pct {
+        position: absolute;
+        left: 236px;
+        top: 21px;
+        right: auto;
+        width: 62px;
+        height: 55px;
+        margin: 0;
+        padding: 0 2px 4px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url("__ART:shield__") center / 100% 100% no-repeat !important;
+        border-radius: 0;
+        color: #ffd100 !important;
+        opacity: 1 !important;
+        font-family: "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+        font-size: 13px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.7);
+      }
+
+      /* ---- progress toast: bar + count in the lower half of the name box ---- */
+      .ac-wow .ac-progress {
+        position: absolute;
+        left: 84.5px;
+        top: 54px;
+        width: 151px;
+        height: 13px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin: 0;
+        padding: 0;
+        font-size: 10px;
+        line-height: 13px;
+        color: #ffe6b0;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.9);
+      }
+      .ac-wow .ac-text:has(.ac-progress) .ac-title {
+        top: 34px;
+        height: 19px;
+        display: block;
+        font-size: 12.5px;
+        line-height: 18px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        word-break: normal;
+      }
+      .ac-wow .ac-bar {
+        flex: 1 1 auto;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(12, 6, 3, 0.72);
+        box-shadow: inset 0 0 0 1px rgba(214, 170, 96, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.85);
+        overflow: hidden;
+      }
+      .ac-wow .ac-fill {
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(180deg, #fff3c4 0%, #ffd267 35%, #d99a2b 72%, #9a6418 100%);
+        box-shadow: 0 0 6px rgba(255, 190, 80, 0.55);
+      }
+
+      /* ---- compact: the stock 80px notification window; scale the whole plaque ---- */
+      .ac-wow.ac-compact .ac-card {
+        width: 310px;
+        min-width: 310px;
+        max-width: 310px;
+        height: 101px;
+        min-height: 101px;
+        padding: 0;
+        gap: 0;
+        scale: 0.79;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .ac-wow .ac-wow-fx::before {
+          animation: acw-glow 760ms linear 40ms both;
+        }
+        @keyframes acw-glow {
+          0% { opacity: 0; }
+          26% { opacity: 0.6; }
+          100% { opacity: 0; }
+        }
+        .ac-wow .ac-wow-fx::after {
+          animation: acw-shine 850ms linear 200ms both;
+        }
+        @keyframes acw-shine {
+          0% { opacity: 0; translate: 0 0; }
+          24% { opacity: 1; }
+          41% { opacity: 1; }
+          82% { opacity: 0.35; }
+          100% { opacity: 0; translate: 240px 0; }
+        }
+      }

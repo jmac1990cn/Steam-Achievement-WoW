@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52"><defs>
+<linearGradient id="plate" x1="0" y1="0" x2="0.9" y2="0.9">
+  <stop offset="0" stop-color="#fff8da"/><stop offset="0.18" stop-color="#f2d07c"/>
+  <stop offset="0.42" stop-color="#c8943a"/><stop offset="0.68" stop-color="#7c4c18"/>
+  <stop offset="0.86" stop-color="#e3bb6a"/><stop offset="1" stop-color="#8a5a22"/>
+</linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fff3c8"/><stop offset="0.5" stop-color="#e6bd63"/>
+  <stop offset="1" stop-color="#96611f"/>
+</linearGradient>
+<radialGradient id="bead" cx="0.35" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#fffdf0"/><stop offset="0.45" stop-color="#f0c76e"/>
+  <stop offset="0.8" stop-color="#a8701f"/><stop offset="1" stop-color="#5a3510"/>
+</radialGradient>
+</defs><g transform="rotate(180 26 26)">
+<!-- carved bracket hugging the corner -->
+<path d="M3,3 L30,3 C33.2,3.4 34.6,5 35.4,7.6 C25.6,7.6 16.8,10.6 11.8,16.6
+         C7.6,21.6 7.4,28.2 7.6,35.4 C5,34.6 3.4,33.2 3,30 Z"
+      fill="url(#plate)" stroke="#2a1406" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M4.6,4.7 L29,4.7" fill="none" stroke="rgba(255,250,228,0.85)" stroke-width="1" stroke-linecap="round"/>
+<!-- inner acanthus curl -->
+<path d="M14,9 C20.4,10.6 23.4,14.8 24.4,22.4 C20.2,18.2 16,16.2 9.4,15.2
+         C11.4,13.2 12.8,11.2 14,9 Z"
+      fill="url(#leaf)" stroke="#2a1406" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M13.4,11.2 C17,13.4 19.6,16.4 21.4,20.2" fill="none" stroke="rgba(255,246,214,0.7)" stroke-width="0.7" stroke-linecap="round"/>
+<circle cx="8.2" cy="8.2" r="2.5" fill="url(#bead)" stroke="#2a1406" stroke-width="0.8"/>
+<!-- trailing leaves along the edges -->
+<path d="M38.5,3.4 C42.5,2.8 46.5,3.6 49.4,5.6 C45.2,7 41,6.8 38,5.6 Z"
+      fill="url(#leaf)" stroke="#2a1406" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M3.4,38.5 C2.8,42.5 3.6,46.5 5.6,49.4 C7,45.2 6.8,41 5.6,38 Z"
+      fill="url(#leaf)" stroke="#2a1406" stroke-width="0.8" stroke-linejoin="round"/>
+</g></svg>

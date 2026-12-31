@@ -1,0 +1,20 @@
+# build output & test artifacts
+build/
+wow/rendered*.html
+wow/rendered*.png
+wow/showcase.html
+wow/showcase.png
+wow/panel-*.png
+wow/shot-*.png
+wow/crop-*.png
+
+# python
+__pycache__/
+*.pyc
+
+# editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
